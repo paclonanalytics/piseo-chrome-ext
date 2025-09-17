@@ -1,0 +1,42 @@
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* Spacing between icon and text */
+    cursor: default; /* Show default cursor on hover */
+    flex-direction: column;
+    justify-content: center;
+    align-content: stretch;
+    padding: 4px 8px;
+    width: 100%;
+}
+
+.stat-item svg {
+    width: 14px;
+    height: 14px;
+    stroke: #888;
+}
+
+.content-snippet {
+    font-size: 12px; /* Make text smaller */
+    color: #888; /* Make text less prominent */
+    line-height: 1.4;
+    margin-bottom: 1px;
+}
+
+.show-more-btn {
+    background: none;
+    border: none;
+    color: #c4cbd2;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+}
+
+.show-more-btn:hover {
+    text-decoration: underline;
+}
+
+.uniqueness-table {
+    width: 100%;
+    border-collapse: collapse;
+} 

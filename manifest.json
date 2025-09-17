@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PISEO - SEO Toolkit from WSS",
+  "author": "Artem Paclonsky",
+  "homepage_url": "https://wss.media",
+  "version": "1.0",
+  "description": "PISEO - SEO Toolkit from WSS",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "webRequest",
+    "webNavigation",
+    "identity"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "logo.png",
+      "32": "logo.png",
+      "48": "logo.png",
+      "128": "logo.png"
+    }
+  },
+  "icons": {
+    "16": "logo.png",
+    "32": "logo.png",
+    "48": "logo.png",
+    "128": "logo.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+} 

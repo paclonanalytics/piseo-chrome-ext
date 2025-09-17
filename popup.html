@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LSI Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="custom-styles.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-button active" data-tab="metadata">Overview</button>
+      <button class="tab-button" data-tab="content">Text</button>
+      <button class="tab-button" data-tab="links">Links</button>
+      <button class="tab-button" data-tab="images">Images</button>
+      <button class="tab-button" data-tab="indexability">Indexing</button>
+      <button class="tab-button" data-tab="traffic">Traffic</button>
+      <button class="tab-button" data-tab="technologies">Technologies</button>
+      <button class="tab-button" data-tab="pagespeed">PageSpeed</button>
+      <button class="tab-button" data-tab="redirects">Whois & Status</button>
+    </div>
+
+    <div class="tab-content active" id="metadata">
+      <div class="metadata-section">
+        <div id="basicMetaContent"></div>
+      </div>
+
+      <div class="metadata-section">
+        <div id="textStatsContent"></div>
+      </div>
+      <div class="metadata-section">
+        <div id="headingsContent"></div>
+      </div>
+      <div class="metadata-section">
+        <div id="ogContent"></div>
+      </div>
+
+      <div class="metadata-section">
+        <div id="twitterContent"></div>
+      </div>
+
+      <div class="metadata-section">
+        <div id="structuredDataContent"></div>
+      </div>
+
+      <div class="metadata-section">
+        <div id="appearanceHtml"></div>
+      </div>
+
+      <div class="metadata-section">
+        <div id="hreflangContent"></div>
+      </div>
+    </div>
+
+    <div id="content" class="tab-content">
+      <div class="content-section">
+        <div class="meta-group">
+          <div class="meta-group-title">Text Analysis</div>
+          <div class="meta-section">
+            <div id="contentTextStats" class="text-stats">
+              <div class="meta-item">
+                <div class="meta-label">Text metrics</div>
+                <div class="meta-value">
+                  <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Character</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Words</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Sentences</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header">
+          <span>Ключевые слова</span>
+          <div class="keywords-count-wrapper" id="keywordsCountWrapper"></div>
+          <span class="accordion-icon">▼</span>
+          <button id="keywordsRefreshIcon" class="action-button-header hidden" title="Обновить ключевые слова">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 4v6h-6"></path>
+              <path d="M1 20v-6h6"></path>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="accordion-content" id="keywordsAccordionContent">
+          <div id="keywordsContainer"></div>
+        </div>
+      </div>
+
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header">
+          <span>N-граммы</span>
+          <div class="ngrams-count-wrapper" id="ngramsCountWrapper"></div>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content" id="ngramsAccordionContent">
+      <div id="ngramsContainer"></div>
+        </div>
+      </div>
+
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header">
+          <span>Топики интересов</span>
+          <div class="topics-count-wrapper" id="topicsCountWrapper"></div>
+          <span class="accordion-icon">▼</span>
+          <button id="topicsRefreshIcon" class="action-button-header hidden" title="Обновить топики интересов">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 4v6h-6"></path>
+              <path d="M1 20v-6h6"></path>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="accordion-content" id="topicsOfInterestAccordionContent">
+          <div id="topicsOfInterestContainer"></div>
+        </div>
+      </div>
+
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header">
+          <span>Plagiarism</span>
+          <div class="uniqueness-count-wrapper" id="uniquenessCountWrapper"></div>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content" id="uniquenessAccordionContent">
+            <div id="uniquenessDetailsContainer"></div>
+        </div>
+      </div>
+
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header">
+          <span>ИИ-распознавание текста</span>
+          <div class="ai-scores-wrapper" id="aiScoresWrapper"></div>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content" id="aiAccordionContent">
+            <div id="aiDetectionDetailsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="links">
+      <div class="links-section">
+        <div class="loading-message">Загрузка анализа ссылок...</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="images">
+      <div class="images-section">
+        <div class="loading-message">Загрузка анализа изображений...</div>
+      </div>
+    </div>
+
+
+
+    <div id="indexability" class="tab-content">
+        <div class="indexability-section">
+            <div class="indexability-header">
+                <div id="overallIndexabilityStatus" class="indexability-status"></div>
+            </div>
+            
+            <div class="indexability-block">
+                <div class="meta-group-title">Search Engine Indexing</div>
+                <div class="indexability-item">
+                    <div class="indexability-label">canonical</div>
+                    <div id="indexabilityCanonicalUrl" class="indexability-value"></div>
+                </div>
+                
+                <div class="indexability-item">
+                    <div class="indexability-label">meta robots</div>
+                    <div id="metaRobots" class="indexability-value"></div>
+                </div>
+                
+                <div class="indexability-item">
+                    <div class="indexability-label">X-Robots-Tag</div>
+                    <div id="xRobots" class="indexability-value"></div>
+                </div>
+                
+                <div class="indexability-item">
+                    <div class="indexability-label">robots.txt</div>
+                    <div class="indexability-value">
+                        <div id="robotsText" class="robots-text"></div>
+                        <div id="robotsTxtStatus" class="indexability-status"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="redirects">
+      <div class="redirects-section">
+        <div class="redirects-stats">
+          <div class="stat-item">
+            <span class="stat-label">Всего редиректов:</span>
+            <span id="totalRedirectsValue" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Цепочка редиректов:</span>
+            <span id="redirectChainValue" class="stat-value">0</span>
+          </div>
+        </div>
+        <div id="redirectsList" class="redirects-list"></div>
+      </div>
+      
+      <div class="metadata-section">
+        <div id="whoisContent" class="whois-content">
+          <div class="loading-message" id="whoisLoading" style="display: none;">
+            Загрузка Whois данных...
+          </div>
+          <div id="whoisData" class="whois-data"></div>
+        </div>
+      </div>
+      
+      <div class="meta-group">
+        <div class="meta-group-title accordion-header" id="whoisHistoryHeader">
+          <span>Whois History</span>
+          <div class="whois-history-count-wrapper" id="whoisHistoryCountWrapper"></div>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content" id="whoisHistoryAccordionContent" style="display: none;">
+          <div class="loading-message" id="whoisHistoryLoading" style="display: none;">
+            Загрузка истории Whois...
+          </div>
+          <div id="whoisHistoryContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="pagespeed">
+      <div class="pagespeed-section">
+        <div class="loading-message">Загрузка PageSpeed...</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="technologies">
+      <div id="techDomainSelectorWrapper" class="tech-domain-selector-wrapper"></div>
+      
+      <div id="techTechnologiesContainer"></div>
+
+      <div class="metadata-section">
+        <div id="techMetaContainer"></div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="traffic">
+      <div id="trafficContainer" class="traffic-section">
+        <div class="loading-message">Loading traffic data...</div>
+      </div>
+    </div>
+  </div>
+  <script src="chart.js"></script>
+  <script src="modules/keywords/keywords.js"></script>
+  <script src="modules/ngrams/ngrams.js"></script>
+  <script src="modules/topics/topics.js"></script>
+  <script src="modules/uniqueness/uniqueness.js"></script>
+  <script src="modules/ai-detection/ai-detection.js"></script>
+  <script src="modules/headings/headings.js"></script>
+  <script src="modules/open-graph/open-graph.js"></script>
+  <script src="modules/twitter-card/twitter-card.js"></script>
+  <script src="modules/structured-data/structured-data.js"></script>
+  <script src="modules/appearance/appearance.js"></script>
+  <script src="modules/basic-meta/basic-meta.js"></script>
+  <script src="modules/text-stats/text-stats.js"></script>
+  <script src="modules/indexability/indexability.js"></script>
+  <script src="modules/links/links.js"></script>
+  <script src="modules/images/images.js"></script>
+
+  <script src="modules/redirects/redirects.js"></script>
+  <script src="modules/whois/whois.js"></script>
+  <script src="modules/pagespeed/pagespeed.js"></script>
+  <script src="modules/technologies/technologies.js"></script>
+  <script src="modules/traffic/traffic.js"></script>
+  <script src="modules/ssr-csr/ssr-csr.js"></script>
+  <script src="modules/auth/auth.js"></script>
+  <script src="modules/utils/utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html> 
