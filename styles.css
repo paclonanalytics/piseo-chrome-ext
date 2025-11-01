@@ -1,5 +1,5 @@
 body {
-    width: 738px;
+    width: 785px;
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -7,6 +7,7 @@ body {
     background-color: #1a1a1a !important;
     color: #e0e0e0;
     line-height: 1.3;
+    height: 600px;
 }
 
 .container {
@@ -79,7 +80,13 @@ h3 {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
+/* Avatar + credits badge */
+.user-avatar { display: inline-block; border: 1px solid #333; }
+.user-credits-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 6px; background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 999px; font-size: 12px; color: #dcdcdc; }
 .user-trigger:hover { background: rgba(255,255,255,0.1); }
 .user-dropdown {
     position: absolute;
@@ -797,7 +804,7 @@ tr:hover {
     font-weight: 600;
 }
 
-/* Ensure min width for Images ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ Resolution Mismatch stat */
+/* Ensure min width for Images ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ Resolution Mismatch stat */
 .resolution-mismatch-stat {
     min-width: 110px;
 }
@@ -3882,7 +3889,7 @@ span.tag-bracket {
 .csr-label {
     color: #ef5350;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .ssr-label {

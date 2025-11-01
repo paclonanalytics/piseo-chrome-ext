@@ -716,12 +716,14 @@ async function handleManualUniquenessCheck(textToCheck, checkBtn) {
         // 1. Detect language
         const userId = await uniquenessGetUserId();
         uniquenessLogApiUsage('fasttext/detect-language', userId);
+        const sessU = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenU = sessU && sessU.access_token ? sessU.access_token : null;
         const langDetectResponse = await fetch('https://chrome-external-api.onrender.com/fasttext/detect-language', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenU ? { 'Authorization': `Bearer ${tokenU}` } : {})
             },
             body: JSON.stringify({ text: textToCheck, user_id: userId })
         });
@@ -933,8 +935,10 @@ async function handleSourceRowSelection(row, sources, text) {
         
         try {
             const userId = await uniquenessGetUserId();
+            const sessUx = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+            const tokenUx = sessUx && sessUx.access_token ? sessUx.access_token : null;
             const exportResponse = await fetch('https://chrome-external-api.onrender.com/copyleaks/export', {
-                method: 'POST', headers: {'accept': 'application/json', 'X-Proxy-API-Key': 'BONUS300FREESPINS', 'Content-Type': 'application/json'},
+                method: 'POST', headers: {'accept': 'application/json', 'Content-Type': 'application/json', ...(tokenUx ? { 'Authorization': `Bearer ${tokenUx}` } : {})},
                 body: JSON.stringify({ scan_id: scanId, results: [{ id: sourceId }], user_id: userId })
             });
 

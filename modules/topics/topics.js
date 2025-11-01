@@ -991,12 +991,14 @@ async function handleSpoAnalysis(field) {
         
         console.log('Sending SPO analysis request:', requestPayload);
         
+        const sessTx = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenTx = sessTx && sessTx.access_token ? sessTx.access_token : null;
         const response = await fetch('https://chrome-external-api.onrender.com/textrazor/analyze', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenTx ? { 'Authorization': `Bearer ${tokenTx}` } : {})
             },
             body: JSON.stringify(requestPayload)
         });
@@ -1306,12 +1308,14 @@ async function handleExtractEntities(forceRefresh = false) {
         console.log('Extracting entities with text:', combinedText);
         
         topicsLogApiUsage('diffbot/natural-language/analyze', userId);
+        const sessDiff = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenDiff = sessDiff && sessDiff.access_token ? sessDiff.access_token : null;
         const apiResponse = await fetch('https://chrome-external-api.onrender.com/diffbot/natural-language/analyze', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenDiff ? { 'Authorization': `Bearer ${tokenDiff}` } : {})
             },
             body: JSON.stringify(requestBody)
         });

@@ -422,6 +422,11 @@
             }
 
             const userId = await getUserId();
+            let token = null;
+            try {
+                const sess = await new Promise((resolve) => chrome.storage.local.get(['supabase_auth_session'], (r) => resolve(r.supabase_auth_session)));
+                token = sess && sess.access_token ? sess.access_token : null;
+            } catch(_) {}
             const payload = {
                 formFactor: device,
                 metrics: METRICS,
@@ -442,7 +447,7 @@
                 headers: {
                     'accept': 'application/json',
                     'Content-Type': 'application/json',
-                    'X-Proxy-API-Key': API_KEY
+                    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
                 },
                 body: JSON.stringify(payload)
             });
@@ -469,6 +474,11 @@
             }
 
             const userId = await getUserId();
+            let token = null;
+            try {
+                const sess = await new Promise((resolve) => chrome.storage.local.get(['supabase_auth_session'], (r) => resolve(r.supabase_auth_session)));
+                token = sess && sess.access_token ? sess.access_token : null;
+            } catch(_) {}
             const payload = {
                 formFactor: device,
                 metrics: METRICS,
@@ -489,7 +499,7 @@
                 headers: {
                     'accept': 'application/json',
                     'Content-Type': 'application/json',
-                    'X-Proxy-API-Key': API_KEY
+                    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
                 },
                 body: JSON.stringify(payload)
             });

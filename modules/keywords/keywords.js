@@ -468,12 +468,14 @@ async function handleKeywordsCheck(forceRefresh = false) {
         try {
                     const userId = await keywordsGetUserId();
         keywordsLogApiUsage('fasttext/detect-language', userId);
+            const sessLang = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+            const tokenLang = sessLang && sessLang.access_token ? sessLang.access_token : null;
             const langResponse = await fetch('https://chrome-external-api.onrender.com/fasttext/detect-language', {
                 method: 'POST',
                 headers: {
                     'accept': 'application/json',
-                    'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...(tokenLang ? { 'Authorization': `Bearer ${tokenLang}` } : {})
                 },
                 body: JSON.stringify({ text: pageText, user_id: userId, url: tab.url })
             });
@@ -490,12 +492,14 @@ async function handleKeywordsCheck(forceRefresh = false) {
 
         const userId = await keywordsGetUserId();
         keywordsLogApiUsage('eden-ai/keywords', userId);
+        const sessKw = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenKw = sessKw && sessKw.access_token ? sessKw.access_token : null;
         const apiResponse = await fetch('https://chrome-external-api.onrender.com/eden-ai/keywords', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenKw ? { 'Authorization': `Bearer ${tokenKw}` } : {})
             },
             body: JSON.stringify({
                 text: pageText,
@@ -1746,12 +1750,14 @@ async function handleSearchVolumeRequest(keyword) {
             user_id: userId
         };
 
+        const sessSv = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenSv = sessSv && sessSv.access_token ? sessSv.access_token : null;
         const response = await fetch('https://chrome-external-api.onrender.com/dataforseo/google-ads/search-volume/live', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenSv ? { 'Authorization': `Bearer ${tokenSv}` } : {})
             },
             body: JSON.stringify(requestBody)
         });
@@ -1870,12 +1876,14 @@ async function handleSerpPositionRequest(keyword, forceRefresh = false) {
             user_id: userId
         };
 
+        const sessSerp = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenSerp = sessSerp && sessSerp.access_token ? sessSerp.access_token : null;
         const response = await fetch('https://chrome-external-api.onrender.com/dataforseo/serp/google/organic/live/advanced', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenSerp ? { 'Authorization': `Bearer ${tokenSerp}` } : {})
             },
             body: JSON.stringify(requestBody)
         });

@@ -129,11 +129,12 @@
         const apiUrl = `https://chrome-external-api.onrender.com/whoisfreaks/whois?domainName=${encodeURIComponent(domain)}&whois=live&is_fresh=false`;
         
         try {
+            let token = null; try { const s = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session))); token = s && s.access_token ? s.access_token : null; } catch(_) {}
             const response = await fetch(apiUrl, {
                 method: 'GET',
                 headers: {
                     'accept': 'application/json',
-                    'X-Proxy-API-Key': 'BONUS300FREESPINS'
+                    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
                 }
             });
 
@@ -159,11 +160,12 @@
         const apiUrl = `https://chrome-external-api.onrender.com/whoisfreaks/whois?domainName=${encodeURIComponent(domain)}&whois=historical&is_fresh=false`;
         
         try {
+            let token = null; try { const s = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session))); token = s && s.access_token ? s.access_token : null; } catch(_) {}
             const response = await fetch(apiUrl, {
                 method: 'GET',
                 headers: {
                     'accept': 'application/json',
-                    'X-Proxy-API-Key': 'BONUS300FREESPINS'
+                    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
                 }
             });
 

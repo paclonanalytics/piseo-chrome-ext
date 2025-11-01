@@ -472,8 +472,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             } catch (_) {}
           }
 
-          // Save
-          await chrome.storage.local.set({ supabase_auth_session: session });
+          // Save session and overwrite user_id with authenticated id
+          const toSave = { supabase_auth_session: session };
+          try { if (session && session.user && session.user.id) toSave.user_id = session.user.id; } catch(_) {}
+          await chrome.storage.local.set(toSave);
           sendResponse({ ok: true, user: session ? session.user : null });
         } catch (e) {
           try { sendResponse({ error: e.message }); } catch(_) {}

@@ -46,13 +46,18 @@
 		};
 	}
 
-	async function postJson(url, body) {
-		const res = await fetch(url, {
+async function postJson(url, body) {
+    let token = null;
+    try {
+        const sess = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        token = sess && sess.access_token ? sess.access_token : null;
+    } catch(_) {}
+    const res = await fetch(url, {
 			method: 'POST',
 			headers: {
 				'accept': 'application/json',
-				'Content-Type': 'application/json',
-				'X-Proxy-API-Key': API_KEY
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
 			},
 			body: JSON.stringify(body)
 		});

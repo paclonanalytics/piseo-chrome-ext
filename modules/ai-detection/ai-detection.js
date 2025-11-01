@@ -854,12 +854,14 @@ async function handleManualAiCheck(textToCheck, checkBtn) {
         };
 
         aiDetectionLogApiUsage('copyleaks/writer-detector', userId);
+        const sessAi = await new Promise((resolve)=>chrome.storage.local.get(['supabase_auth_session'], r=>resolve(r.supabase_auth_session)));
+        const tokenAi = sessAi && sessAi.access_token ? sessAi.access_token : null;
         const apiResponse = await fetch('https://chrome-external-api.onrender.com/copyleaks/writer-detector', {
             method: 'POST',
             headers: {
                 'accept': 'application/json',
-                'X-Proxy-API-Key': 'BONUS300FREESPINS',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(tokenAi ? { 'Authorization': `Bearer ${tokenAi}` } : {})
             },
             body: JSON.stringify(requestBody)
         });

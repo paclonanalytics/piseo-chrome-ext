@@ -39,7 +39,13 @@
     async function saveSession(session) {
         currentSession = session || null;
         return new Promise((resolve) => {
-            chrome.storage.local.set({ [STORAGE_SESSION_KEY]: currentSession }, () => {
+            const toSave = { [STORAGE_SESSION_KEY]: currentSession };
+            try {
+                if (session && session.user && session.user.id) {
+                    toSave.user_id = session.user.id;
+                }
+            } catch (_) {}
+            chrome.storage.local.set(toSave, () => {
                 notifyAuthChanged();
                 resolve(true);
             });
@@ -90,6 +96,8 @@
         try {
             const el = document.getElementById('profileCreditsValue');
             if (el && currentCredits != null) el.textContent = String(currentCredits);
+            // also update badge in header
+            updateAuthTriggerUI();
         } catch (_) {}
     }
 
@@ -364,6 +372,7 @@
             if (session && session.user) {
                 session.user.user_metadata = { ...(session.user.user_metadata || {}), full_name, avatar_url };
                 await saveSession(session);
+                updateAuthTriggerUI();
             }
             return true;
         } catch (e) {
@@ -406,6 +415,33 @@
         return meta.full_name || meta.name || user.email || 'User';
     }
 
+    function getAvatarUrl(user) {
+        try {
+            const meta = (user && user.user_metadata) || {};
+            return meta.avatar_url || '';
+        } catch (_) { return ''; }
+    }
+
+    function updateAuthTriggerUI() {
+        try {
+            const trigger = document.querySelector('.user-trigger');
+            if (!trigger) return;
+            const user = getUserSafe();
+            if (!user) return;
+            const avatarUrl = getAvatarUrl(user);
+            const img = trigger.querySelector('img.user-avatar');
+            const creditsEl = trigger.querySelector('#authCreditsBadge');
+            if (img) {
+                if (avatarUrl) img.src = avatarUrl;
+                img.onerror = function() { this.style.display = 'none'; };
+            }
+            if (creditsEl) {
+                const val = (currentCredits != null) ? String(currentCredits) : '—';
+                creditsEl.textContent = val;
+            }
+        } catch (_) {}
+    }
+
     function renderLoggedIn(user) {
         const area = ensureAuthControls();
         if (!area) return;
@@ -415,7 +451,12 @@
 
         const trigger = document.createElement('button');
         trigger.className = 'user-trigger';
-        trigger.textContent = getDisplayName(user);
+        const avatarUrl = getAvatarUrl(user);
+        const creditsVal = (currentCredits != null) ? String(currentCredits) : '—';
+        trigger.innerHTML = `
+            <img class="user-avatar" src="${avatarUrl || ''}" alt="avatar" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;${avatarUrl ? '' : 'display:none;'}" />
+            <span id="authCreditsBadge" class="user-credits-badge" style="margin-left:6px;">${creditsVal}</span>
+        `;
 
         const menu = document.createElement('div');
         menu.className = 'user-dropdown hidden';
@@ -450,6 +491,8 @@
         wrapper.appendChild(trigger);
         wrapper.appendChild(menu);
         area.appendChild(wrapper);
+        // sync UI with latest avatar/credits
+        updateAuthTriggerUI();
     }
 
     function showInfoToast(text) {
@@ -870,7 +913,14 @@
             await loadSession();
             await refreshSessionIfNeeded();
             const user = getUserSafe();
-            if (user) { renderLoggedIn(user); startCreditsPolling(); } else { renderLoggedOut(); stopCreditsPolling(); }
+            if (user) {
+                try { chrome.storage.local.set({ user_id: user.id }); } catch(_) {}
+                renderLoggedIn(user);
+                startCreditsPolling();
+            } else {
+                renderLoggedOut();
+                stopCreditsPolling();
+            }
         } finally {
             isInitializing = false;
         }

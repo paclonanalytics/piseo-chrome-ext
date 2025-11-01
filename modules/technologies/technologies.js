@@ -139,11 +139,16 @@
 
       console.log('Making API request to BuiltWith for:', lookup);
       const url = `${API_BASE}/builtwith/domain-api?LOOKUP=${encodeURIComponent(lookup)}&is_fresh=false`;
+      let token = null;
+      try {
+        const sess = await new Promise((resolve) => chrome.storage.local.get(['supabase_auth_session'], (r) => resolve(r.supabase_auth_session)));
+        token = sess && sess.access_token ? sess.access_token : null;
+      } catch(_) {}
       const res = await fetch(url, {
         method: 'GET',
         headers: {
           'accept': 'application/json',
-          'X-Proxy-API-Key': API_KEY
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         }
       });
       
