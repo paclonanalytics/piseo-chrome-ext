@@ -1,0 +1,20 @@
+.DS_Store
+
+# Secrets
+client_secret_*.json
+*.pem
+*.key
+*.p12
+.env
+*.env
+
+# Dependencies/Build
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Archives
+*.zip
